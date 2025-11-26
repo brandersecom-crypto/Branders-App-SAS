@@ -1,0 +1,53 @@
+# Branders App Implementation Plan
+
+## Goal Description
+Create a business management app for "Branders", an e-commerce coaching agency. The app will manage prospects (CRM), sales contracts, payment schedules, and partner revenue splits between Enes and Célian.
+
+## User Review Required
+- **Payment Logic**: Confirming that "3x 500" implies monthly intervals starting from the contract date.
+- **Partner Logic**: The "Virtual Column" for recommendation will be based on simple 50/50 split of *collected* (paid) amounts.
+
+## Proposed Changes
+
+### Project Structure
+- **Framework**: Vite + React + TypeScript
+- **Styling**: Vanilla CSS (Premium Dark/Glassmorphism theme)
+- **State**: React Context + LocalStorage (for persistence)
+
+### Data Structure (Types)
+#### [NEW] src/types/index.ts
+- `Prospect`: id, name, phone, email, status, comments, nextFollowUp, lastContact
+- `Sale`: id, prospectId, contractDate, totalValue (1500), paymentPlan
+- `Payment`: id, saleId, installmentNumber, amount, dueDate, status, recipient
+
+### Business Logic
+#### [NEW] src/services/db.ts
+- `addSale(sale)`: Creates sale and automatically generates 1, 2, or 3 payment records.
+- `getPartnerBalance()`: Sums 'Paid' payments for Enes vs Célian and calculates the difference.
+
+### UI Components
+#### [NEW] src/components/Layout.tsx
+- Sidebar navigation.
+
+#### [NEW] src/pages/CRM.tsx
+- Table view of prospects.
+- Calendar view (using a library or custom grid) for follow-ups.
+
+#### [NEW] src/pages/Finance.tsx
+- List of Sales.
+- List of Payments (Red highlight if Overdue && !Paid).
+- Chart: Cumulative Cash Collected vs Contracted.
+
+#### [NEW] src/pages/PartnerBalance.tsx
+- Card showing the gap.
+- Recommendation for next payment recipient.
+
+## Verification Plan
+### Automated Tests
+- N/A (Manual verification via UI)
+
+### Manual Verification
+1. **Create a Prospect**: Verify it appears in CRM.
+2. **Create a Sale**: Select "3x 500". Verify 3 payments are created with correct dates.
+3. **Mark Payment Paid**: Assign to "Enes". Check Partner Balance updates.
+4. **Check Alerts**: Manually set a payment due date to past. Verify red highlight.

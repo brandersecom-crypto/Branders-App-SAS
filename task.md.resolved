@@ -1,0 +1,24 @@
+# Branders App Development Task List
+
+- [ ] Project Initialization
+    - [ ] Create Vite + React + TypeScript project <!-- id: 0 -->
+    - [ ] Install dependencies (react-router-dom, recharts, lucide-react, date-fns) <!-- id: 1 -->
+    - [ ] Setup basic CSS variables and global styles (Premium Design) <!-- id: 2 -->
+- [ ] Data Layer & Logic
+    - [ ] Define TypeScript interfaces (Prospect, Sale, Payment) <!-- id: 3 -->
+    - [ ] Create MockDatabase service with seed data <!-- id: 4 -->
+    - [ ] Implement `addSale` logic (auto-generate payments) <!-- id: 5 -->
+    - [ ] Implement `getPartnerBalance` logic <!-- id: 6 -->
+- [ ] UI Implementation
+    - [ ] Create Layout (Sidebar, Header) <!-- id: 7 -->
+    - [ ] Build CRM View (Prospects Table) <!-- id: 8 -->
+    - [ ] Build CRM Calendar View <!-- id: 9 -->
+    - [ ] Build Sales View (Sales Table, Add Sale Modal) <!-- id: 10 -->
+    - [ ] Build Finance View (Payments Table with Alerts) <!-- id: 11 -->
+    - [ ] Build Financial Overview Chart <!-- id: 12 -->
+    - [ ] Build Partner Balance View <!-- id: 13 -->
+- [ ] Verification & Polish
+    - [ ] Verify Payment Logic (Auto-generation) <!-- id: 14 -->
+    - [ ] Verify Alerts (Overdue payments) <!-- id: 15 -->
+    - [ ] Verify Partner Balance Calculation <!-- id: 16 -->
+    - [ ] Final Design Polish <!-- id: 17 -->
